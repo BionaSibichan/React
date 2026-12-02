@@ -1,5 +1,11 @@
+
 import {Link} from "react-router-dom"
+import {useContext} from "react"
+import UserContext from "../UserContent"
+import {useTheme} from "../ThemeContext"
 function Navbar(){
+    const {theme,setTheme} = useTheme();
+    const username = useContext(UserContext)
     return(
         <nav>
             <ul>
@@ -11,6 +17,9 @@ function Navbar(){
                 <li><Link to='/allstudents'>All students</Link></li>
 
             </ul>
+             {theme}<br/>
+            {username}
+            <button onClick={()=>setTheme(theme==="light"?"dark":"light")}>Change Theme</button>
         </nav>
     )
 }

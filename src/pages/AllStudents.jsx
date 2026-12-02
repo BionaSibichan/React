@@ -28,7 +28,7 @@ const [student,setStudent] = useState([])
     const fetchStudent = async()=>{
         try{
             const response = await axios.get("http://127.0.0.1:8000/api/students/");
-            setStudent(response.data)
+            setStudent(response.data.results)
 
         }catch{
             alert("Failed to fetch the Student details")
@@ -38,6 +38,7 @@ const [student,setStudent] = useState([])
 	return(
 		<>
 		<h1>All Students</h1>
+		
     <input type="text" placeholder="Search by name" onChange={(e) => {
       const searchTerm = e.target.value.toLowerCase();
       const filteredStudents = student.filter((std) =>
@@ -48,13 +49,14 @@ const [student,setStudent] = useState([])
       }
       setStudent(filteredStudents);
     }} />
+	<div style={{display:"flex",gap:"20px",flexWrap:"wrap"}}>
 		{
 			student.map((std)=>(
-				<StudentCard key = {std.id} name = {std.std_name}  phone ={std.phone} dob = {std.dob} address = {std.address}   course = {std.course} profile={std.profile_pic}/>
+				<StudentCard key = {std.id} name = {std.std_name}  phone ={std.phone} dob = {std.dob} address = {std.address}   course = {std.course} profile={std.profile_pic} id={std.id}/>
 
 			))
 		}
-		
+		</div>
 		</>
 	)
 }

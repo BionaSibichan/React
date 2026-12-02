@@ -1,20 +1,19 @@
 import{useState} from "react"
+import {useSelector,useDispatch} from "react-redux"
+import { increment, decrement, reset } from "../counterSlice";
+
 
 function Counter(){
-    let[num,setNum]=useState(1)
-function increment(){
-    num++
-    setNum(num)
-}
-function decrement(){
-    setNum(num--)
+    const count = useSelector((state)=>state.counter.count);
+    const dispatch = useDispatch();
+
     
-}
     return(
         <>
-        <b>Count: {num}</b>
-        <button onClick={increment}>Increment</button>
-        <button onClick={decrement}>Decrement</button>
+        <b>Count: {count}</b>
+        <button onClick={()=>dispatch(increment())}>Increment</button>
+        <button onClick={()=>dispatch(decrement())}>Decrement</button>
+        <button onClick={()=>dispatch(reset())}>Reset</button>
         </>
     )
 }

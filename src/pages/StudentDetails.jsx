@@ -7,7 +7,7 @@ function StudentDetails(){
     useEffect(()=>{fetchStudent()},[])
     const fetchStudent = async()=>{
         try{
-            const response = await axios.get("http://127.0.0.1:8000/api/students/${id}/");
+            const response = await axios.get(`http://127.0.0.1:8000/api/students/${id}/`);
             setStudent(response.data)
         }catch{
             alert("Failed to fetch the Student details")
@@ -21,5 +21,8 @@ function StudentDetails(){
         <p>Address: {student.address}</p>
         <p>DOB: {student.dob}</p>
         <p>Course: {student.course}</p>
+        
         </div>
     )}
+
+export default StudentDetails
